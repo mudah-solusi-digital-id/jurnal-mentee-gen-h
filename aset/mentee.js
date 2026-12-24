@@ -104,7 +104,7 @@ function lukis(fokus){
  document.querySelectorAll("[data-nav]").forEach(x=>x.dataset.nav===(a==="materi"||a==="pekan"?(t==="tantangan"?"tantangan":""):a==="habit"?"tantangan":a||"")?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
  const k=app.querySelector('.tab [aria-current]');if(k)k.parentNode.scrollLeft=k.offsetLeft-60;
  if(fokus)$("#kartu")?.focus({preventScroll:true})}
-const pindah=()=>{const lama=pindah.l||"",baru=location.hash;pindah.l=baru;S.semua=false;lukis();const sama=lama.split("/")[2]&&lama.split("/")[2]===baru.split("/")[2];if(!sama)scrollTo(0,0);else if($(".tab")){const y=$(".tab").getBoundingClientRect().top+scrollY-60;if(scrollY>y)scrollTo(0,y)}};
+const pindah=()=>{const lama=pindah.l||"",baru=location.hash;pindah.l=baru;S.semua=false;lukis();const sama=lama.split("/")[2]&&lama.split("/")[2]===baru.split("/")[2];if(!sama){scrollTo(0,0);if(!tenang)app.animate([{opacity:0,transform:"translateY(18px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.8,.3,1)"})}else if($(".tab")){const y=$(".tab").getBoundingClientRect().top+scrollY-60;if(scrollY>y)scrollTo(0,y)}};
 addEventListener("hashchange",pindah);
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.isiKunci){S.d.isi[t.dataset.isiKunci]=t.value;S.ketik=true;S.simpan()}else if(t.dataset.profil){S.d.profil[t.dataset.profil]=t.value;pemilik();S.ketik=true;S.simpan()}});
 document.addEventListener("change",e=>{const t=e.target,id=t.closest("[data-id]")?.dataset.id;
@@ -135,5 +135,20 @@ document.addEventListener("keydown",e=>{const t=e.target;
  if(e.target.matches("textarea,input,select")||!$("#kartu"))return;if(e.key==="ArrowRight")$('[data-a=maju]')?.click();if(e.key==="ArrowLeft")$('[data-a=mundur]:not([disabled])')?.click()});
 /* lembar catatan naik di atas papan ketik HP */
 const V=window.visualViewport;if(V){const g=()=>document.documentElement.style.setProperty("--ketik",Math.max(0,Math.round(innerHeight-V.height-V.offsetTop))+"px");V.addEventListener("resize",g);V.addEventListener("scroll",g)}
+/* Halaman pembuka: sampul jurnal dikelilingi ikon belajar, terbuka saat diketuk. Muncul sekali tiap jurnal dibuka. */
+const tenang=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const terbang=[["mulia",-.62,-.78,60],["bulan",.6,-.84,48],["laptop",.9,-.3,62],["bunga",-.95,-.22,46],["gelas",.72,.36,54],["stabilo",-.8,.4,50],["lampu",-.12,-.98,46],["kacamata",.98,.86,52],["tanaman",-.98,.96,54],["amplop",-.42,.98,42],["bohlam",.4,1.02,44]];
+function pembuka(){
+ const nama=sapaan(),e=document.createElement("section"),lain=[...document.body.children].filter(x=>x.tagName!=="SCRIPT");
+ e.className="pembuka";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("aria-labelledby","pb-j");
+ e.innerHTML=`<div class="pb-p" aria-hidden="true">${terbang.map(([n,x,y,u],i)=>`<span class="pb-i" style="--x:${x};--y:${y};--u:${u}px;--n:${i}"><i class="f${i%3+1}">${GB.ikon(n)}</i></span>`).join("")}
+ <div class="pb-b"><div class="pb-h"><b>Bismillah</b>${"<i></i>".repeat(7)}</div><div class="pb-d"></div><div class="pb-s"><span>${GB.ikon("bunga")}</span><b>Jurnal Mentee</b><small>Gen H Academy</small>${nama?`<em>${esc(nama)}</em>`:""}</div></div></div>
+ <div class="pb-t"><p>Assalamu'alaikum${nama?", "+esc(nama):""}</p><h1 id="pb-j">Ahlan wa sahlan</h1><p class="pb-k">di ruangmu untuk belajar dan bertumbuh bersama Gen H Academy</p><button class="tbl utama" type="button">Buka jurnalku</button></div>`;
+ lain.forEach(x=>x.inert=true);document.documentElement.classList.add("ada-pembuka");document.body.append(e);
+ const b=$("button",e);b.focus({preventScroll:true});
+ b.onclick=()=>{b.disabled=true;try{sessionStorage.setItem("genh.pembuka","1")}catch{}
+  e.classList.add("buka");setTimeout(()=>{lain.forEach(x=>x.inert=false);document.documentElement.classList.remove("ada-pembuka");e.remove();app.focus({preventScroll:true})},tenang?0:1750)}}
 pindah.l=location.hash;lukis();
+let sudah=false;try{sudah=!!sessionStorage.getItem("genh.pembuka")}catch{}
+if(!sudah&&/^(#\/?)?$/.test(location.hash))pembuka();
 })();

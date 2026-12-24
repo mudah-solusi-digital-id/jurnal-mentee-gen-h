@@ -40,7 +40,7 @@ lampu:`<path d="M32 4v7" stroke="${t("kuning")}" stroke-width="2" stroke-linecap
 };
 const garis=new Set(["pena","materi","tantangan","lainnya","evaluasi","kelompok"]);
 const lain={buka:"bunga",tengah:"lampu",tutup:"sukses"};
-const ikon=(n,k="")=>(n=lain[n]||n,garis.has(n)?`<svg class="ikg ${k}" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`:`<svg class="iki ${k}" viewBox="0 0 64 64" aria-hidden="true">${I[n]||I.bunga}</svg>`);
+const ikon=(n,k="")=>(n=lain[n]||n,garis.has(n)?`<svg class="ikg ${k}" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`:`<svg class="iki ${k}" viewBox="0 0 64 64" aria-hidden="true">${I[n]||B[n]||I.bunga}</svg>`);
 /* Kumpulan alat menulis dan belajar */
 const B={
 meja:`${bayang(34,58,20)}<path class="kelip" d="M31 29L60 55H22z" fill="url(#g-sinar)" opacity=".8"/><rect x="8" y="53" width="24" height="4.500" rx="2.200" fill="${g("lila")}"/><path d="M20 53L12.500 34 27 17" fill="none" stroke="${t("lila")}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.300 52L12 34" stroke="${t("lila",0)}" stroke-width=".9" stroke-linecap="round"/><circle cx="12.500" cy="34" r="3" fill="${g("logam")}"/><path d="M27 12c5-5 12-4 15 1l6.500 11.500L28 36c-7-8-7-18-1-24z" fill="${g("pink")}"/><path d="M48.500 24.500c1.800 3-2 7.500-8 10.800s-11 3.700-12.500.7z" fill="#FFF3C4"/>${kilau("M27.500 17c2-3.200 5.500-4.500 8.500-3.800",1.700)}`,
